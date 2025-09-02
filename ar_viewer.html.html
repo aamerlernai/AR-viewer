@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <title>عارض الواقع المعزز (AR)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    model-viewer {
+      width: 100vw;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+    .instructions {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-size: 14px;
+      direction: rtl;
+    }
+  </style>
+  <!-- مكتبة model-viewer من جوجل لعرض المجسمات ثلاثية الأبعاد والواقع المعزز -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+  
+  <!--
+    هنا يتم تضمين المجسم ثلاثي الأبعاد.
+    قم بتغيير قيمة "src" ووضع رابط ملف GLB الخاص بك.
+    تأكد من أن رابط الملف مباشر ويمكن الوصول إليه.
+    
+    ar: تفعيل وضع الواقع المعزز
+    camera-controls: السماح بالتحكم في الكاميرا باللمس (تكبير، تصغير، دوران)
+  -->
+  <model-viewer 
+    src="https://raw.githubusercontent.com/aamerlernai/my-3d-models/58f7e962b95000ef94d1f158bc3ff3cd66c3d259/Table2023.glb" 
+    ar 
+    ar-modes="webxr scene-viewer quick-look" 
+    camera-controls 
+    touch-action="pan-y"
+  >
+  </model-viewer>
+
+  <div class="instructions">
+    <p>قم بمسح هذا الكود بعدسة هاتفك لعرض المجسم ثلاثي الأبعاد في الواقع المعزز.</p>
+    <p>إذا لم يظهر المجسم، اضغط على زر "AR" في الزاوية اليمنى السفلية.</p>
+  </div>
+
+</body>
+</html>
